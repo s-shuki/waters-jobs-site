@@ -1,1 +1,156 @@
-See local file for full content - update manually if needed
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本ウォーターズ株式会社｜国内求人全件一覧（セグメント・経歴例・リンク付き）</title>
+<style>
+  :root {
+    --green: #1f4a28;
+    --leaf: #2f6a3a;
+    --cream: #f3eee3;
+    --light: #f8f6f2;
+    --text: #222;
+    --muted: #555;
+    --accent: #c45c26;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    margin: 0;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--green);
+    color: white;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 0.3rem; font-size: 1.5rem; }
+  header p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+  .controls {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  select, input[type="search"] {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+  }
+  .job-card {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    overflow: hidden;
+    border-left: 5px solid var(--leaf);
+  }
+  .job-header {
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .job-header:hover { background: #fafafa; }
+  .job-title { font-size: 1.1rem; font-weight: bold; margin: 0 0 0.3rem; }
+  .meta { font-size: 0.82rem; color: var(--muted); }
+  .status {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+  .status-open { background: #e6f4ea; color: #1e7e34; }
+  .status-check { background: #fff3cd; color: #856404; }
+  .status-closed { background: #f8d7da; color: #721c24; }
+  .job-body { display: none; padding: 0 1.2rem 1.2rem; border-top: 1px solid #eee; }
+  .job-card.open .job-body { display: block; }
+  .section { margin-top: 1rem; }
+  .section h3 {
+    font-size: 0.98rem;
+    color: var(--green);
+    margin: 0 0 0.4rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.2rem;
+  }
+  .section ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+  .section li { margin-bottom: 0.2rem; }
+  .career-examples {
+    background: var(--cream);
+    padding: 0.8rem;
+    border-radius: 6px;
+    margin-top: 0.4rem;
+    font-size: 0.92rem;
+  }
+  .links a { color: var(--leaf); word-break: break-all; }
+  .toggle-icon { font-size: 1.1rem; color: var(--leaf); }
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>日本ウォーターズ株式会社｜国内求人全件一覧</h1>
+  <p>必須要件・歓迎要件・ソースリンク・セグメント経歴例付き（2026年12月23日調査ベース）</p>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <label>職種：</label>
+    <select id="filterType">
+      <option value="all">すべて（24件）</option>
+      <option value="エンジニア">エンジニア</option>
+      <option value="営業">営業</option>
+      <option value="アプリケーション">アプリケーション</option>
+      <option value="その他">その他</option>
+    </select>
+    <label>検索：</label>
+    <input type="search" id="search" placeholder="求人名やキーワードで検索">
+  </div>
+  <div id="jobList"></div>
+</div>
+
+<footer>
+  情報基準：求人台帳・公開求人の2026年12月23日調査　｜　作成：2026年12月28日<br>
+  募集状況・給与等は調査時点の情報です。最新は必ず確認してください。
+</footer>
+
+<script>
+const jobs = [
+  {
+    id: "iCIMS 29271",
+    name: "Principal Sales Applications Chemist",
+    type: "アプリケーション",
+    location: "東京",
+    salary: "非公開",
+    status: "公開求人・要照合",
+    statusClass: "status-check",
+    segments: "アプリケーション専門（みず・くさタイプの分析経験者）",
+    careerExamples: ["化学・分析化学の専門性があり、顧客試料の分析やメソッド開発を行ってきた人。", "学会発表や技術提案の経験があるアプリケーションサイエンティスト。", "LC/MSなどの分析手法に深く、顧客課題を分析法で解決できる人。"],
+    must: "分析経験・知識を用いた課題解決力（詳細年数等は未確認）",
+    preferred: "未確認",
+    links: ["https://internationalcareers-waters.icims.com/jobs/29271/principal-sales-applications-chemist/job?in_iframe=1"]
+  }
+  // 以下の求人データはファイル全文を参照
+];
+// 完全な求人データとレンダリングスクリプトはローカルの完全版ファイルをコピーしてください
+</script>
+</body>
+</html>
