@@ -1,1 +1,541 @@
-The full content will be pushed from local file
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本ウォーターズ株式会社｜国内求人全件一覧（セグメント・経歴例・リンク付き）</title>
+<style>
+  :root {
+    --green: #1f4a28;
+    --leaf: #2f6a3a;
+    --cream: #f3eee3;
+    --light: #f8f6f2;
+    --text: #222;
+    --muted: #555;
+    --accent: #c45c26;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    margin: 0;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--green);
+    color: white;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 0.3rem; font-size: 1.5rem; }
+  header p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+  .controls {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  select, input[type="search"] {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+  }
+  .job-card {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    overflow: hidden;
+    border-left: 5px solid var(--leaf);
+  }
+  .job-header {
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .job-header:hover { background: #fafafa; }
+  .job-title { font-size: 1.1rem; font-weight: bold; margin: 0 0 0.3rem; }
+  .meta { font-size: 0.82rem; color: var(--muted); }
+  .status {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+  .status-open { background: #e6f4ea; color: #1e7e34; }
+  .status-check { background: #fff3cd; color: #856404; }
+  .status-closed { background: #f8d7da; color: #721c24; }
+  .job-body { display: none; padding: 0 1.2rem 1.2rem; border-top: 1px solid #eee; }
+  .job-card.open .job-body { display: block; }
+  .section { margin-top: 1rem; }
+  .section h3 {
+    font-size: 0.98rem;
+    color: var(--green);
+    margin: 0 0 0.4rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.2rem;
+  }
+  .section ul { margin: 0.3rem 0; padding-left: 1.2rem; }
+  .section li { margin-bottom: 0.2rem; }
+  .career-examples {
+    background: var(--cream);
+    padding: 0.8rem;
+    border-radius: 6px;
+    margin-top: 0.4rem;
+    font-size: 0.92rem;
+  }
+  .links a { color: var(--leaf); word-break: break-all; }
+  .toggle-icon { font-size: 1.1rem; color: var(--leaf); }
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>日本ウォーターズ株式会社｜国内求人全件一覧</h1>
+  <p>必須要件・歓迎要件・ソースリンク・セグメント経歴例付き（2026年12月23日調査ベース）</p>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <label>職種：</label>
+    <select id="filterType">
+      <option value="all">すべて（24件）</option>
+      <option value="エンジニア">エンジニア</option>
+      <option value="営業">営業</option>
+      <option value="アプリケーション">アプリケーション</option>
+      <option value="その他">その他</option>
+    </select>
+    <label>検索：</label>
+    <input type="search" id="search" placeholder="求人名やキーワードで検索">
+  </div>
+  <div id="jobList"></div>
+</div>
+
+<footer>
+  情報基準：求人台帳・公開求人の2026年12月23日調査　｜　作成：2026年12月28日<br>
+  募集状況・給与等は調査時点の情報です。最新は必ず確認してください。
+</footer>
+
+<script>
+const jobs = [
+  {
+    id: "iCIMS 29271",
+    name: "Principal Sales Applications Chemist",
+    type: "アプリケーション",
+    location: "東京",
+    salary: "非公開",
+    status: "公開求人・要照合",
+    statusClass: "status-check",
+    segments: "アプリケーション専門（みず・くさタイプの分析経験者）",
+    careerExamples: ["化学・分析化学の専門性があり、顧客試料の分析やメソッド開発を行ってきた人。", "学会発表や技術提案の経験があるアプリケーションサイエンティスト。", "LC/MSなどの分析手法に深く、顧客課題を分析法で解決できる人。"],
+    must: "分析経験・知識を用いた課題解決力（詳細年数等は未確認）",
+    preferred: "未確認",
+    links: ["https://internationalcareers-waters.icims.com/jobs/29271/principal-sales-applications-chemist/job?in_iframe=1"]
+  },
+  {
+    id: "iCIMS 29222",
+    name: "Sr Field Service Engineer",
+    type: "エンジニア",
+    location: "大阪",
+    salary: "非公開",
+    status: "公開求人・要照合",
+    statusClass: "status-check",
+    segments: "フィールド/サービスエンジニア：ウチA・キワ1A・キワ2A（上級職想定）",
+    careerExamples: ["科学機器業界でFSEを5年以上経験し、上級対応ができる人。", "医療機器や分析機器のフィールドサービスで長い経験があり、難易度の高い修理・顧客支援を担ってきた人。"],
+    must: "詳細未確認",
+    preferred: "LC・MS経験等は個別確認",
+    links: ["https://internationalcareers-waters.icims.com/jobs/29222/sr-field-service-engineer/job?in_iframe=1"]
+  },
+  {
+    id: "JOB-002122",
+    name: "【東京】フィールドサービスエンジニア II",
+    type: "エンジニア",
+    location: "東京",
+    salary: "500〜850万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "フィールド/サービスエンジニア：ウチB・キワ1B・キワ2B",
+    careerExamples: ["【ウチB】科学機器メーカーでFSEを3年以上。LCや分析装置の設置・修理・トレーニングを自立して実施。", "【キワ1B】化学・生物系で医療機器やライフサイエンス機器のフィールドサービス3年以上。", "【キワ2B】機械・電気系で産業機器・半導体装置のメンテナンス3年以上。", "歓迎：研究室やQA/QCでLC/MSを日常使用していた研究員・技術者。"],
+    must: "・フィールドサービスエンジニアとして3年以上の業務経験。\n・高等学校卒業以上。\n・流暢な日本語、英語の読み書き能力、初級レベルのビジネス英語。\n・顧客先への訪問を伴うフィールド業務および顧客対応に慣れていること。",
+    preferred: "・科学・技術分野の学士号、またはそれに準じる学歴。\n・最優先は当社製品のユーザー経験者（研究室・企業で装置を使用した研究員、QA/QC等）。次に他業界のフィールドサービス・メンテナンス経験者。",
+    links: ["https://internationalcareers-waters.icims.com/jobs/25268/field-service-engineer-ii/job?in_iframe=1"]
+  },
+  {
+    id: "JOB-002123",
+    name: "【大阪】フィールドサービスエンジニア II",
+    type: "エンジニア",
+    location: "大阪",
+    salary: "500〜850万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "フィールド/サービスエンジニア：ウチB・キワ1B・キワ2B",
+    careerExamples: ["科学機器や分析装置のFSE経験3年以上。", "医療機器・ライフサイエンス機器のフィールドサービス経験者。", "研究室でLCを使用していた経験があると有利。"],
+    must: "・フィールドサービスエンジニアとして3年以上の業務経験。\n・高等学校卒業以上。\n・流暢な日本語、英語の読み書き能力、初級レベルのビジネス英語。\n・顧客先への訪問を伴うフィールド業務および顧客対応に慣れていること。",
+    preferred: "・科学・技術分野の学士号。\n・当社製品ユーザー経験者優先。他業界フィールドサービス経験者。",
+    links: ["https://doda.jp/DodaFront/View/JobSearchDetail/j_jid__3016556190/"]
+  },
+  {
+    id: "JOB-002124",
+    name: "【東京】フィールドサービスエンジニア III",
+    type: "エンジニア",
+    location: "東京",
+    salary: "500〜850万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "フィールド/サービスエンジニア：ウチA・キワ1A・キワ2A",
+    careerExamples: ["【ウチA】科学機器業界でFSE5年以上。後輩指導・OJT経験あり。", "【キワ1A】化学・生物系で分析機器や医療機器の上級FSEとして5年以上。", "【キワ2A】機械・電気系で産業機器保守5年以上。自立＋育成ができる。", "特に歓迎：LC-MS経験が豊富な人。"],
+    must: "・フィールドサービスエンジニアとして5年以上の業務経験\n・高等学校卒業以上\n・流暢な日本語、英語の読み書き必須（初級レベルのビジネス英語）",
+    preferred: "・科学・技術分野の学士号。\n・後輩育成や技術教育・トレーニングの経験。\n・LC-MS経験者を優先。",
+    links: ["https://internationalcareers-waters.icims.com/jobs/27483/field-service-engineer-iii/job?in_iframe=1", "https://www.jac-recruitment.jp/search/NJB2424542/"]
+  },
+  {
+    id: "JOB-002125",
+    name: "【大阪】フィールドサービスエンジニア III",
+    type: "エンジニア",
+    location: "大阪",
+    salary: "500〜850万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "フィールド/サービスエンジニア：ウチA・キワ1A・キワ2A",
+    careerExamples: ["科学機器FSE5年以上の経験者。", "後輩育成経験のある上級フィールドエンジニア。", "LC-MS経験者優先。"],
+    must: "・フィールドサービスエンジニアとして5年以上の業務経験\n・高等学校卒業以上\n・流暢な日本語、英語の読み書き必須",
+    preferred: "・科学・技術分野の学士号。\n・後輩育成経験。\n・LC-MS経験者優先。",
+    links: ["https://doda.jp/DodaFront/View/JobSearchDetail/j_jid__3016556192/"]
+  },
+  {
+    id: "JOB-002126",
+    name: "【大阪】インフォマティクス フィールドサービスエンジニア II",
+    type: "エンジニア",
+    location: "大阪",
+    salary: "500〜850万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "インフォマティクス特化FSE：ウチB・キワ2Bなど",
+    careerExamples: ["Windows Server（AD・DNS・証明書）やOracle系DBの構築・運用経験者。", "製薬企業向けLIMSや電子実験ノートの導入・クオリフィケーション支援経験者。", "ネットワーク設定やPowerShellでの自動化経験がある技術者。"],
+    must: "・高等学校卒業以上\n・流暢な日本語、英語の読み書き必須\n・Windows Server製品のスキル（AD、DNS、証明書、セキュリティポリシー）\n・データベースのスキル（NuGenesisはOracleベース）\n・ネットワークのスキル（IPアドレス、ネットワークポート）",
+    preferred: "・科学・技術分野の学士号\n・製薬業界での経験または製品導入経験\n・プロジェクトマネジメント能力",
+    links: ["https://www.jac-recruitment.jp/search/NJB2424551/", "https://doda.jp/DodaFront/View/JobSearchDetail/j_jid__3016556201/-tab__jd/"]
+  },
+  {
+    id: "JOB-002150",
+    name: "Field Service Engineer (Early Career)",
+    type: "エンジニア",
+    location: "未定",
+    salary: "500〜850万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "フィールド/サービスエンジニア：ウチD・キワ1D・キワ2D（ポテンシャル）",
+    careerExamples: ["理系卒で分析機器や装置に触れた経験がある人。", "未経験〜若手で、フィールドサービスに挑戦したい人。"],
+    must: "未確認",
+    preferred: "職種別にLC/MS・ソフトウェア・サービス等の経験を分けて照合。",
+    links: ["https://www.waters.com/nextgen/jp/ja/about-waters/careers.html"]
+  },
+  {
+    id: "JOB-002151",
+    name: "【東京】フィールドサービスエンジニア I",
+    type: "エンジニア",
+    location: "公式：東京 ／ 優先：富山・北海道",
+    salary: "500〜850万円",
+    status: "要確認",
+    statusClass: "status-check",
+    segments: "フィールド/サービスエンジニア：ウチD・キワ1D・キワ2D（未経験可）",
+    careerExamples: ["【キワ1D】化学・生物・薬学・農学系の大学または高専卒。研究室で分析装置を使った経験があると尚良い。普通免許あり。", "【キワ2D】機械・電気・電子系の理系卒。装置や設備に触れてきた人。", "富山・北海道で勤務可能な人を優先。未経験歓迎。"],
+    must: "・化学・電気・機械等の大学または高専卒、普通自動車運転免許。英語に苦手意識がないこと、顧客対応力。\n・エンジニアリング実務経験は必須ではありません。",
+    preferred: "・LC/LC-MS等の分析機器フィールドサービス経験、化学系知識、顧客トレーニング/修理経験。",
+    links: ["https://internationalcareers-waters.icims.com/jobs/27660/field-service-engineer-i/job?in_iframe=1"]
+  },
+  {
+    id: "JOB-002161",
+    name: "【東京】シニア インフォマティクス サービスエンジニア",
+    type: "エンジニア",
+    location: "東京都",
+    salary: "未確認",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "シニア・インフォマティクスFSE：ウチA相当",
+    careerExamples: ["製薬分野でソフトウェアエンジニアリングまたは導入プロジェクト管理経験者。", "GxPに関わるソフトウェア導入経験がある人。", "ELNやLIMSの設計・導入を主導した経験者。"],
+    must: "・製薬分野でのソフトウェアエンジニアリングまたはソフトウェア導入プロジェクトの管理経験。製薬業界の実務経験と、GxPに関わるソフトウェア導入経験。英語に苦手意識がなく、顧客に丁寧で論理的な説明ができること。普通自動車運転免許。出張が可能なこと。流暢な日本語。",
+    preferred: "職種別にLC/MS・ソフトウェア・サービス等の経験を分けて照合。",
+    links: ["https://jp.trabajo.org/job-4063-1de911f6a4452656cf489a162b16a487"]
+  },
+  {
+    id: "JOB-002162",
+    name: "【大阪】シニア インフォマティクス サービスエンジニア",
+    type: "エンジニア",
+    location: "大阪府",
+    salary: "未確認",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "シニア・インフォマティクスFSE：ウチA相当",
+    careerExamples: ["製薬分野でのソフトウェア導入・プロジェクト管理経験者。", "GxP経験があり、ELN/LIMS導入を進めた人。"],
+    must: "・製薬分野でのソフトウェアエンジニアリングまたはソフトウェア導入プロジェクトの管理経験。製薬業界の実務経験と、GxPに関わるソフトウェア導入経験。英語に苦手意識がなく、顧客に丁寧で論理的な説明ができること。普通自動車運転免許。出張が可能なこと。流暢な日本語。",
+    preferred: "職種別にLC/MS・ソフトウェア・サービス等の経験を分けて照合。",
+    links: ["https://www.waters.com/nextgen/jp/ja/about-waters/careers.html"]
+  },
+  {
+    id: "JOB-002249",
+    name: "【静岡・関東別枠】フィールドサービスエンジニア II",
+    type: "エンジニア",
+    location: "静岡県で勤務可能な方、または関東エリア",
+    salary: "未確認",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "フィールド/サービスエンジニア：ウチB・キワ1B・キワ2B",
+    careerExamples: ["FSE経験3年以上。", "静岡または関東で勤務可能な人。", "分析装置や医療機器のフィールド経験者。"],
+    must: "・フィールドサービスエンジニアとして3年以上の業務経験。\n・高等学校卒業以上。\n・流暢な日本語、英語の読み書き能力、初級レベルのビジネス英語。\n・顧客先への訪問を伴うフィールド業務および顧客対応に慣れていること。",
+    preferred: "・科学・技術分野の学士号。\n・当社製品ユーザー経験者優先。他業界フィールドサービス経験者。",
+    links: ["https://doda.jp/DodaFront/View/JobSearchDetail/j_jid__3016556053/?recommendID=ranking_oc__0425M_ha__30%2C40"]
+  },
+  {
+    id: "iCIMS 29321",
+    name: "Japan Informatics Director",
+    type: "営業",
+    location: "東京",
+    salary: "非公開",
+    status: "公開求人・要照合",
+    statusClass: "status-check",
+    segments: "営業（上級・マネジメント）",
+    careerExamples: ["インフォマティクス事業の組織運営経験があるリーダー。", "LIMS/ELNなどのラボソフトウェア事業を統括した経験者。"],
+    must: "インフォマティクス事業・組織運営経験（細かな閾値未確認）",
+    preferred: "未確認",
+    links: ["https://internationalcareers-waters.icims.com/jobs/29321/japan-informatics-director/job?in_iframe=1"]
+  },
+  {
+    id: "JOB-002129",
+    name: "【東京】システムアカウントマネージャー II",
+    type: "営業",
+    location: "東京",
+    salary: "500〜850万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "営業：ウチB・キワ1B・キワ2B・ソトB",
+    careerExamples: ["【ウチB】科学機器や分析装置の既存法人営業2年以上。", "【キワ1B】化学・生物系卒で研究現場向け商材の既存営業2年以上。", "【キワ2B】機械・電気系卒で工場設備や計測機器の営業経験。", "理系卒必須。中小製薬向けシステム営業を優先。"],
+    must: "・理系の大学または高等専門学校卒。\n・普通自動車運転免許。\n・Excel、Word、PowerPointの基本スキル。\n・英語に苦手意識がなく、顧客とのコミュニケーションを重視する方。",
+    preferred: "・営業経験、理工系の知識、臨床・医療業界の経験。\n・理系出身の若手〜中堅、代理店経験者。",
+    links: ["https://jp.linkedin.com/jobs/view/system-account-manager-ii-at-waters-corporation-4251641398"]
+  },
+  {
+    id: "JOB-002131",
+    name: "【東京】Empower セールススペシャリスト",
+    type: "営業",
+    location: "東京",
+    salary: "約1,000万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "営業：ウチA・キワ1Aなど（高単価）",
+    careerExamples: ["【ウチA】科学機器やラボソフトウェアの既存法人営業で単価1000万以上の経験。", "HPLCやCDSの知識があり、製薬向けに提案した経験者。", "CSVや規制対応を考慮したシステム提案経験者。"],
+    must: "・顧客と円滑にコミュニケーションを取れること。\n・論理的思考力と課題解決能力。\n・新しい技術や知識を積極的に学ぶ意欲。\n・営業活動や顧客対応への関心。",
+    preferred: "・HPLCやクロマトグラフィーに関する知識。\n・CDS、LIMSなどのラボ向けソフトウェアに関する知識。\n・ITインフラやシステム導入に関する経験。\n・製薬業界のCSVや規制に関する知識。\n・ソリューション営業の経験。",
+    links: ["https://internationalcareers-waters.icims.com/jobs/26742/empower-sales-specialist/job?mobile=true&needsRedirect=false"]
+  },
+  {
+    id: "JOB-002132",
+    name: "【東京】日本 EHSマネージャー 環境・衛生・安全",
+    type: "その他",
+    location: "東京",
+    salary: "500〜850万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "本セグメント対象外（EHS専門）",
+    careerExamples: ["研究施設やラボでEHS業務を6年以上経験。BSL管理経験がある人。", "環境・労働安全衛生の法令対応やISO運用を主導してきた人。"],
+    must: "・労働安全衛生、環境科学、工学または関連分野の学士号\n・EHS関連業務の実務経験6年以上\n・ラボにおけるバイオセーフティ（BSL-2/3/4）の管理経験\n・ビジネスレベル以上の英語力",
+    preferred: "・研究施設または製造業でのEHS経験\n・安全管理者、危険物取扱者、ISO主任審査員などの資格",
+    links: ["https://internationalcareers-waters.icims.com/jobs/26873/japan-ehs-manager/job?in_iframe=1"]
+  },
+  {
+    id: "JOB-002133",
+    name: "【東京】日本 財務・経理マネージャー",
+    type: "その他",
+    location: "東京",
+    salary: "500〜850万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "本セグメント対象外（経理・財務）",
+    careerExamples: ["財務・会計経験8年以上。SAPやUS GAAP/J-GAAPの実務経験者。", "法人税申告や内部統制を担当してきた人。"],
+    must: "・財務、会計または関連分野の学士以上。\n・財務・会計経験8年以上。\n・SAP（ECC／HANA）または主要ERPの使用経験。\n・US GAAPおよびJ-GAAPでの報告実務経験。\n・日本の法人税申告実務。",
+    preferred: "・CPAなどの専門資格。\n・Power BIなどの知識。",
+    links: ["https://www.waters.com/nextgen/jp/ja/about-waters/careers.html"]
+  },
+  {
+    id: "JOB-002180",
+    name: "【東京】Sr Office & Sales Support Specialist",
+    type: "その他",
+    location: "東京",
+    salary: "未確認",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "本セグメント対象外（営業支援）",
+    careerExamples: ["オフィスサポートや営業事務の経験者。2027年2月以後入社可能な人。"],
+    must: "2027年2月以後に入社可能で、リーダーシップ意識がある方。",
+    preferred: "未確認",
+    links: ["https://internationalcareers-waters.icims.com/jobs/28903/sr-office-support-specialist/job?in_iframe=1"]
+  },
+  {
+    id: "JOB-002223",
+    name: "Order Processing Specialist",
+    type: "その他",
+    location: "勤務地未確認",
+    salary: "未確認",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "本セグメント対象外（受注管理）",
+    careerExamples: ["受注管理経験2年以上。SAPでの受注・出荷処理経験者。"],
+    must: "・学士号\n・受注管理の経験2年以上\n・円滑なコミュニケーション力、事務処理能力",
+    preferred: "・SAPの使用経験、信用状の取扱経験",
+    links: ["https://internationalcareers-waters.icims.com/jobs/29794/customer-operations-supervisor/job?in_iframe=1"]
+  },
+  {
+    id: "JOB-002127",
+    name: "【東京】シニア 福利厚生・人事オペレーション担当",
+    type: "その他",
+    location: "東京",
+    salary: "500〜900万円",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "本セグメント対象外（人事）",
+    careerExamples: ["福利厚生管理や人事事務の経験が長い人。日本語・英語双方で業務可能な人。"],
+    must: "・福利厚生管理、人事事務、給与計算などの経験。\n・日本語と英語の双方で流暢。\n・人事オペレーションの実務経験8年以上。",
+    preferred: "・外部ベンダーとの協業経験。\n・複数国にまたがる福利厚生業務の支援経験。",
+    links: ["https://internationalcareers-waters.icims.com/jobs/28472/senior-benefits-%26-hr-ops-specialist/job?in_iframe=1"]
+  },
+  {
+    id: "JOB-002181",
+    name: "人事アドミン（派遣）",
+    type: "その他",
+    location: "未定",
+    salary: "未確認",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "本セグメント対象外（派遣・人事事務）",
+    careerExamples: ["人事事務の経験者（詳細未確認）。"],
+    must: "未確認",
+    preferred: "未確認",
+    links: ["https://www.waters.com/nextgen/jp/ja/about-waters/careers.html"]
+  },
+  {
+    id: "JOB-002222",
+    name: "従業員の健康管理に関する事務担当（派遣）",
+    type: "その他",
+    location: "勤務地未確認",
+    salary: "未確認",
+    status: "募集中",
+    statusClass: "status-open",
+    segments: "本セグメント対象外（派遣・健康管理）",
+    careerExamples: ["健康診断やストレスチェックの事務経験者。"],
+    must: "未確認",
+    preferred: "未確認",
+    links: ["https://www.waters.com/nextgen/jp/ja/about-waters/careers.html"]
+  },
+  {
+    id: "JOB-002130",
+    name: "【東京】シニア マーケットアプリケーションスペシャリスト Wyatt／Halo Labs",
+    type: "アプリケーション",
+    location: "東京",
+    salary: "500〜850万円",
+    status: "募集終了",
+    statusClass: "status-closed",
+    segments: "アプリケーション専門",
+    careerExamples: ["HPLCおよび光散乱分析装置の実務経験5年以上。", "化学・生化学の博士号または修士＋実務経験者。"],
+    must: "・化学、生化学または同等分野の博士号、または修士号・学士号と関連実務経験5年以上。\n・HPLCおよび光散乱分析装置の実務経験5年以上。",
+    preferred: "・タンパク質分析経験。ビジネスレベルの英語力。",
+    links: ["https://internationalcareers-waters.icims.com/jobs/26434/sr-market-application-specialist%28wyatt-halo-labs%29/job?mobile=true&needsRedirect=false"]
+  },
+  {
+    id: "JOB-002128",
+    name: "【東京】APAC インフォマティクス コマーシャルディレクター",
+    type: "営業",
+    location: "東京",
+    salary: "500〜850万円",
+    status: "募集終了",
+    statusClass: "status-closed",
+    segments: "営業（上級・マネジメント）",
+    careerExamples: ["APACでのソフトウェア／インフォマティクスリーダー経験10年以上。", "LIMS・ELN・CDSの理解があり、クラウド/SaaSで売上成長を実現した人。"],
+    must: "・日本、韓国、ANZ、東南アジア等のAPACにおけるソフトウェア／インフォマティクスのリーダー経験10年以上。\n・LIMS、ELN、クロマトグラフィーデータシステム（CDS）などラボインフォマティクスの理解。",
+    preferred: "未確認",
+    links: ["https://internationalcareers-waters.icims.com/jobs/23511/informatics-commercial-director%2C-apac/job?in_iframe=1"]
+  }
+];
+
+function renderJobs(filtered) {
+  const container = document.getElementById('jobList');
+  container.innerHTML = '';
+  if (filtered.length === 0) {
+    container.innerHTML = '<p>該当する求人がありません。</p>';
+    return;
+  }
+  filtered.forEach(job => {
+    const card = document.createElement('div');
+    card.className = 'job-card';
+    const linksHtml = job.links.map(url => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`).join('<br>');
+    card.innerHTML = `
+      <div class="job-header" onclick="this.parentElement.classList.toggle('open')">
+        <div>
+          <div class="job-title">${job.name}</div>
+          <div class="meta">
+            ${job.id} ｜ ${job.location} ｜ ${job.salary} ｜ 
+            <span class="status ${job.statusClass}">${job.status}</span>
+          </div>
+        </div>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="job-body">
+        <div class="section">
+          <h3>マッチするセグメントと具体的な経歴例</h3>
+          <p><strong>${job.segments}</strong></p>
+          <div class="career-examples">
+            ${job.careerExamples.map(ex => `<div>・ ${ex}</div>`).join('')}
+          </div>
+        </div>
+        <div class="section">
+          <h3>必須要件</h3>
+          <ul>${job.must.split('\\n').filter(l => l.trim()).map(l => `<li>${l.replace(/^・\\s*/, '')}</li>`).join('')}</ul>
+        </div>
+        <div class="section">
+          <h3>歓迎要件</h3>
+          <ul>${job.preferred.split('\\n').filter(l => l.trim()).map(l => `<li>${l.replace(/^・\\s*/, '')}</li>`).join('')}</ul>
+        </div>
+        <div class="section links">
+          <h3>ソースリンク</h3>
+          ${linksHtml}
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function filterJobs() {
+  const type = document.getElementById('filterType').value;
+  const keyword = document.getElementById('search').value.toLowerCase();
+  const filtered = jobs.filter(job => {
+    const typeMatch = type === 'all' || job.type === type;
+    const text = (job.name + job.must + job.preferred + job.careerExamples.join('')).toLowerCase();
+    const keywordMatch = keyword === '' || text.includes(keyword);
+    return typeMatch && keywordMatch;
+  });
+  renderJobs(filtered);
+}
+
+document.getElementById('filterType').addEventListener('change', filterJobs);
+document.getElementById('search').addEventListener('input', filterJobs);
+
+filterJobs();
+</script>
+</body>
+</html>
